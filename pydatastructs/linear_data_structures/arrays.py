@@ -137,6 +137,9 @@ class OneDimensionalArray(Array):
         return self._data.__getitem__(i)
 
     def __setitem__(self, idx, elem):
+        if idx >= self._size or idx < 0:
+            raise IndexError(("Index, {} out of range, "
+                              "[{}, {}).".format(idx, 0, self._size)))
         if elem is None:
             self._data[idx] = None
         else:
